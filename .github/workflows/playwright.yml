@@ -51,9 +51,15 @@ jobs:
         working-directory: toolshop
         run: docker compose -f docker-compose.yml up -d --build
 
-      - name: Install API dependencies
+      - name: Wait for the API dependencies
         working-directory: toolshop
-        run: docker compose exec -T -u root laravel-api composer install --no-dev --optimize-autoloader --ignore-platform-req=ext-ffi
+        run: |
+          exit_code=$(docker compose wait composer)
+          if [ "$exit_code" != "0" ]; then
+            docker compose logs composer
+            echo "::error title=composer install failed::exit code $exit_code"
+            exit 1
+          fi
 
       - name: Wait for the database
         working-directory: toolshop
