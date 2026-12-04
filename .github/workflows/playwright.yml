@@ -54,7 +54,8 @@ jobs:
       - name: Wait for the API dependencies
         working-directory: toolshop
         run: |
-          exit_code=$(docker compose wait composer)
+          docker compose wait composer || true
+          exit_code=$(docker inspect -f '{{.State.ExitCode}}' "$(docker compose ps -a -q composer)")
           if [ "$exit_code" != "0" ]; then
             docker compose logs composer
             echo "::error title=composer install failed::exit code $exit_code"
