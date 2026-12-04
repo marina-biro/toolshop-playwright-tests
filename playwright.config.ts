@@ -4,6 +4,7 @@ import { WEB_URL } from './config/constants';
 const isCI = !!process.env.CI;
 
 export default defineConfig({
+  testDir: './tests',
   forbidOnly: isCI,
   retries: isCI ? 1 : 0,
   workers: isCI ? 2 : 4,
