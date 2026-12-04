@@ -100,11 +100,22 @@ npm run typecheck
 npm run format:check
 ```
 
-`WEB_URL` and `API_URL` environment variables point the suite at another Toolshop instance (for example a local Docker
-setup) instead of the public site.
+Locally the suite runs against the public site. `WEB_URL` and `API_URL` environment variables point it at another
+Toolshop instance instead, for example one started with Docker.
 
 ## Continuous integration
 
-[`.github/workflows/playwright.yml`](.github/workflows/playwright.yml) runs lint, type check and all tests on every
-push and pull request, and every weekday morning against the live site. The HTML report is uploaded as a build
-artifact.
+[`.github/workflows/playwright.yml`](.github/workflows/playwright.yml) runs on every push and pull request and every
+weekday morning:
+
+1. lint, type check and formatting check
+2. starts its **own Toolshop instance** with Docker Compose from the
+   [official source](https://github.com/testsmith-io/practice-software-testing), pinned to one commit, and seeds the
+   database
+3. a smoke check (`/products`, `/users/me`) stops the build with the API's error message if the instance is broken
+4. runs all tests against `localhost`; failures are shown as annotations on the run page and the HTML report is
+   uploaded as a build artifact
+
+**Why not the public site?** Cloudflare shows a bot check to requests from cloud data centres on the account pages,
+so browser tests from GitHub's runners would fail for reasons that have nothing to do with the shop. A private
+instance also gives every run the same seeded data, and the suite cannot disturb other people using the demo.
