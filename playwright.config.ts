@@ -18,7 +18,7 @@ export default defineConfig({
     navigationTimeout: 30_000,
   },
 
-  reporter: [['list'], ['html', { open: 'never' }]],
+  reporter: isCI ? [['github'], ['list'], ['html', { open: 'never' }]] : [['list'], ['html', { open: 'never' }]],
 
   projects: [
     {
