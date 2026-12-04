@@ -68,6 +68,10 @@ jobs:
         working-directory: toolshop
         run: docker compose exec -T laravel-api php artisan migrate:refresh --seed
 
+      - name: Let the API write its cache and logs
+        working-directory: toolshop
+        run: docker compose exec -T -u root laravel-api sh -c "chmod -R 777 storage bootstrap/cache"
+
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
 
@@ -78,6 +82,20 @@ jobs:
             sleep 5
           done
           echo "Toolshop did not start" && exit 1
+
+      - name: Smoke check the API
+        run: |
+          check() {
+            status=$(curl -s -o body.txt -w '%{http_code}' "$@")
+            if [ "$status" != "200" ]; then
+              echo "::error title=Smoke check failed: ${*: -1}::HTTP $status $(head -c 1500 body.txt | tr '\n' ' ')"
+              exit 1
+            fi
+          }
+          check "$API_URL/products"
+          token=$(curl -s -X POST "$API_URL/users/login" -H 'Content-Type: application/json' -H 'Accept: application/json' \
+            -d '{"email":"customer@practicesoftwaretesting.com","password":"welcome01"}' | jq -r .access_token)
+          check -H "Authorization: Bearer $token" -H 'Accept: application/json' "$API_URL/users/me"
 
       - name: Run API and E2E tests
         run: npm test
