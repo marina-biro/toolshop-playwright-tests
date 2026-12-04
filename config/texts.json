@@ -1,0 +1,31 @@
+{
+  "api": {
+    "unauthorized": "Unauthorized",
+    "forbidden": "Forbidden",
+    "notFound": "Requested item not found",
+    "accountLocked": "Account locked, too many failed attempts. Please contact the administrator.",
+    "duplicateEmail": "A customer with this email address already exists.",
+    "duplicateFavorite": "Duplicate Entry",
+    "loggedOut": "Successfully logged out",
+    "paymentSuccessful": "Payment was successful",
+    "cityNotInCountry": "The billing_country does not match the entered address. The city does not belong to the selected country.",
+    "invalidProduct": "The selected product id is invalid.",
+    "quantityTooLow": "The quantity field must be at least 1.",
+    "passwordTooShort": "The password field must be at least 8 characters.",
+    "customerTooYoung": "Customer must be 18 years old.",
+    "invalidEmail": "The email field must be a valid email address.",
+    "invalidGiftCardNumber": "The payment details.gift card number field format is invalid.",
+    "invalidPaymentMethod": "The selected payment method is invalid."
+  },
+  "ui": {
+    "myAccountTitle": "My account",
+    "favoritesTitle": "Favorites",
+    "loginError": "Invalid email or password",
+    "outOfStock": "Out of stock",
+    "productAddedToCart": "Product added to shopping cart.",
+    "favoriteNeedsLogin": "Unauthorized, can not add product to your favorite list.",
+    "productAddedToFavorites": "Product added to your favorites list.",
+    "paymentSuccessful": "Payment was successful",
+    "orderConfirmed": "Thanks for your order! Your invoice number is"
+  }
+}

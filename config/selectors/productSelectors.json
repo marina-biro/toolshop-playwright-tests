@@ -1,0 +1,8 @@
+{
+  "productName": "product-name",
+  "unitPrice": "unit-price",
+  "quantityInput": "quantity",
+  "outOfStockLabel": "out-of-stock",
+  "addToCartButton": "add-to-cart",
+  "addToFavoritesButton": "add-to-favorites"
+}

@@ -1,0 +1,28 @@
+{
+  "cart": {
+    "productTitle": "product-title",
+    "productQuantity": "product-quantity",
+    "linePrice": "line-price",
+    "cartTotal": "cart-total",
+    "proceedButton": "proceed-1"
+  },
+  "signIn": {
+    "proceedButton": "proceed-2"
+  },
+  "billingAddress": {
+    "countrySelect": "country",
+    "postalCodeInput": "postal_code",
+    "houseNumberInput": "house_number",
+    "streetInput": "street",
+    "cityInput": "city",
+    "stateInput": "state",
+    "proceedButton": "proceed-3"
+  },
+  "payment": {
+    "paymentMethodSelect": "payment-method",
+    "bankNameInput": "bank_name",
+    "accountNameInput": "account_name",
+    "accountNumberInput": "account_number",
+    "finishButton": "finish"
+  }
+}

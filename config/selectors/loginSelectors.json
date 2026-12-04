@@ -1,0 +1,7 @@
+{
+  "emailInput": "email",
+  "passwordInput": "password",
+  "loginButton": "login-submit",
+  "loginError": "login-error",
+  "pageTitle": "page-title"
+}
